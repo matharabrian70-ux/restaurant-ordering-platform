@@ -1,0 +1,191 @@
+/* SMARTPOS responsive finishing layer.
+   Loaded after the original restaurant page styles to keep the source theme intact. */
+
+:root{--sp-page-gutter:clamp(12px,3vw,34px)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:18px}
+body{max-width:100%;overflow-x:hidden}
+img,svg,video,canvas{max-width:100%}
+button,input,select,textarea{font:inherit}
+button,a,input,label{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+:focus-visible{outline:3px solid rgba(42,171,80,.65)!important;outline-offset:3px!important}
+
+/* Product menu: keep the original cards while allowing each breakpoint to breathe. */
+.menu-discovery,.menu-page-shell,.cart-page-shell,.checkout-page{width:100%;max-width:100%;box-sizing:border-box}
+.menu-category-nav{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.menu-category-pill{min-height:40px;flex:0 0 auto}
+.menu-search{min-width:0;max-width:100%;box-sizing:border-box}
+.menu-category-products{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)}
+.signature-menu-card,.signature-menu-body,.signature-menu-copy{min-width:0;max-width:100%;box-sizing:border-box}
+.signature-menu-photo img{width:100%;height:100%;object-fit:cover}
+.signature-menu-actions{min-width:0;flex-wrap:wrap}
+.smartpos-select,.smartpos-qty,.signature-add-btn{min-height:42px}
+.smartpos-qty .quantity-mini{min-width:34px;min-height:38px}
+.smartpos-qty .quantity-mini-value{min-height:38px}
+.signature-menu-actions .signature-add-btn{min-width:0;flex:1 1 100%}
+
+/* The carousel remains interactive on touch screens without trapping page scroll. */
+.menu-special-hero,.cart-special-hero{touch-action:pan-y;overscroll-behavior:contain}
+.menu-hero-arrow,.cart-special-arrow{min-width:40px;min-height:40px}
+.menu-hero-dots button,.cart-special-dots button{min-width:12px;min-height:12px;padding:0}
+
+/* Cart: flexible item rows and non-sticky summary at smaller widths. */
+.cart-page-shell{padding-left:var(--sp-page-gutter)!important;padding-right:var(--sp-page-gutter)!important}
+.cart-item-premium,.cart-item-premium-main,.cart-summary-premium,.cart-items-panel{min-width:0;box-sizing:border-box}
+.cart-item-premium-main h3,.cart-item-premium-main p{overflow-wrap:anywhere}
+.cart-item-premium-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cart-summary-premium{position:sticky;top:88px}
+.cart-premium-footer{width:100%;box-sizing:border-box}
+
+/* Checkout fields and receipt have no fixed-width children. */
+.checkout-page{padding-left:var(--sp-page-gutter)!important;padding-right:var(--sp-page-gutter)!important}
+.checkout-columns{grid-template-columns:minmax(0,1.55fr) minmax(290px,.8fr)}
+.checkout-main,.checkout-summary,.checkout-card,.checkout-summary-card,.checkout-items,
+.checkout-item,.checkout-item-copy,.checkout-fields,.checkout-field{min-width:0;max-width:100%;box-sizing:border-box}
+.checkout-field input{max-width:100%;min-width:0;box-sizing:border-box}
+.checkout-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+.checkout-progress-item{min-width:0}
+.checkout-progress-item span{white-space:normal;line-height:1.25}
+.checkout-progress-item:not(:last-child)::after{min-width:8px}
+.checkout-payment-card{min-width:0}
+.checkout-payment-copy{overflow-wrap:anywhere}
+.checkout-route{overflow-wrap:anywhere}
+.checkout-primary,.smartpos-reset-btn{min-height:48px;touch-action:manipulation}
+
+/* Receipt behaves like a real printed sales slip and remains readable on a phone. */
+.smartpos-receipt-panel{display:block;width:100%;max-width:820px;margin:30px auto;box-sizing:border-box}
+.smartpos-receipt{width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden}
+.smartpos-receipt-head h2{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.smartpos-receipt-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.smartpos-receipt-meta>div{min-width:0;overflow-wrap:anywhere}
+.smartpos-receipt-row,.smartpos-receipt-totals>div{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:start;gap:12px}
+.smartpos-receipt-row>span,.smartpos-receipt-totals>div>span{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.smartpos-receipt-row>strong,.smartpos-receipt-totals>div>strong{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.smartpos-receipt-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.checkout-shell.receipt-issued>.checkout-hero,
+.checkout-shell.receipt-issued>.checkout-progress,
+.checkout-shell.receipt-issued>.checkout-columns{display:none!important}
+.checkout-shell.receipt-issued .smartpos-receipt-panel{display:block!important}
+
+/* Tablet and compact laptop. */
+@media(max-width:1100px){
+  .menu-category-products{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .checkout-columns{grid-template-columns:minmax(0,1fr)}
+  .checkout-summary{position:static;top:auto}
+  .checkout-summary-card{width:100%;max-width:100%}
+  .cart-summary-premium{position:static}
+}
+@media(max-width:760px){
+  :root{--sp-page-gutter:14px}
+  .menu-mock-nav{min-height:66px!important;height:66px!important;padding:0 12px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+  .menu-mock-nav nav{display:none!important}
+  .menu-mock-brand{max-width:calc(100% - 58px)!important}
+  .menu-mock-nav .smartpos-mobile-cart{flex:0 0 46px!important;width:46px!important;height:46px!important;margin:0 0 0 auto!important;position:relative!important;inset:auto!important;transform:none!important}
+  .menu-special-hero{height:clamp(245px,62vw,315px)!important}
+  .menu-special-copy{left:7%!important;right:7%!important;max-width:86%!important}
+  .menu-special-copy h1{font-size:clamp(30px,7.5vw,43px)!important;line-height:1.05!important}
+  .menu-special-copy p{max-width:100%;font-size:12px!important;line-height:1.45!important}
+  .menu-benefits{height:auto!important;min-height:0!important;margin:10px 10px 18px!important;padding:12px!important;gap:8px!important}
+  .menu-benefits>div{min-width:0}
+  .menu-discovery{padding-left:12px!important;padding-right:12px!important}
+  .menu-category-bar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+  .menu-category-nav{width:100%;max-width:100%;padding:2px 0 7px}
+  .menu-search{width:100%!important;max-width:100%!important}
+  .menu-category-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .signature-menu-photo{height:clamp(125px,32vw,190px)!important}
+  .signature-menu-body{padding:11px!important}
+  .signature-menu-copy h3{font-size:15px!important;line-height:1.2}
+  .signature-description{font-size:10px!important;line-height:1.4!important}
+  .signature-menu-actions{gap:6px!important}
+  .smartpos-select{padding:7px 8px!important;font-size:10px!important}
+  .smartpos-qty .quantity-mini{min-width:30px!important;width:30px!important;height:36px!important}
+  .smartpos-qty .quantity-mini-value{width:38px!important;height:36px!important}
+  .signature-menu-actions .signature-add-btn{height:42px!important;min-height:42px!important}
+  .cart-page-shell{padding-left:12px!important;padding-right:12px!important}
+  .cart-page-shell,.cart-items-panel,.cart-summary-premium{width:100%!important;max-width:100%!important}
+  .cart-item-premium{display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;gap:10px!important}
+  .cart-item-premium>img{width:76px!important;height:76px!important}
+  .cart-item-premium-main{width:100%;min-width:0}
+  .cart-item-premium-actions{flex-wrap:wrap!important}
+  .cart-summary-premium{position:static!important}
+  .cart-premium-footer{padding-left:14px!important;padding-right:14px!important}
+  .checkout-page{padding:22px 12px 70px!important}
+  .checkout-hero{display:block!important}
+  .checkout-trust-chip{margin-top:12px}
+  .checkout-progress{gap:6px!important;margin-bottom:18px!important}
+  .checkout-progress-item{justify-content:center!important;font-size:8px!important}
+  .checkout-progress-item:not(:last-child)::after{margin:0 3px!important}
+  .checkout-columns{display:flex!important;flex-direction:column!important;gap:14px!important}
+  .checkout-summary{position:static!important;order:-1!important;width:100%!important}
+  .checkout-main{width:100%!important}
+  .checkout-fields{grid-template-columns:minmax(0,1fr)!important}
+  .checkout-field.full{grid-column:auto!important}
+  .checkout-card{padding:16px!important;border-radius:16px!important}
+  .checkout-item{grid-template-columns:48px minmax(0,1fr) auto!important;gap:8px!important}
+  .checkout-item-thumb{width:48px!important;height:48px!important}
+  .checkout-item-price{font-size:10px}
+  .checkout-payment-grid{grid-template-columns:minmax(0,1fr)!important}
+  .checkout-primary{min-height:52px!important;font-size:10px!important}
+  .smartpos-receipt-panel{width:100%!important;max-width:100%!important;margin:18px auto 35px!important;padding:0!important}
+  .smartpos-receipt{width:100%!important;max-width:100%!important;padding:16px!important;border-radius:16px!important}
+  .smartpos-receipt-head h2{font-size:clamp(21px,6vw,27px)!important;line-height:1.16!important}
+  .smartpos-receipt-meta{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  .smartpos-receipt-row,.smartpos-receipt-totals>div{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,44%)!important;gap:8px!important}
+  .smartpos-receipt-row>span,.smartpos-receipt-totals>div>span{font-size:10px!important}
+  .smartpos-receipt-row>strong,.smartpos-receipt-totals>div>strong{font-size:10px!important;max-width:100%!important}
+  .smartpos-receipt-totals .grand strong{font-size:15px!important}
+}
+@media(max-width:520px){
+  .menu-category-products{grid-template-columns:minmax(0,1fr)!important}
+  .signature-menu-photo{height:190px!important}
+  .signature-menu-body{padding:13px!important}
+  .signature-menu-copy h3{font-size:17px!important}
+  .signature-description{font-size:11px!important;min-height:0!important}
+  .signature-menu-actions{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important}
+  .signature-menu-actions .smartpos-qty{justify-self:end}
+  .signature-menu-actions .signature-add-btn{grid-column:1/-1!important;width:100%!important}
+  .menu-benefits{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .menu-benefits strong{font-size:9px!important}
+  .menu-benefits small{font-size:7px!important;line-height:1.25}
+  .cart-item-premium{grid-template-columns:64px minmax(0,1fr)!important}
+  .cart-item-premium>img{width:64px!important;height:64px!important}
+  .checkout-progress-item{font-size:7px!important}
+  .checkout-progress-item:not(:last-child)::after{min-width:4px!important;margin:0 1px!important}
+  .smartpos-receipt-actions{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:360px){
+  :root{--sp-page-gutter:10px}
+  .menu-mock-brand{font-size:19px!important}
+  .menu-special-hero{height:235px!important}
+  .menu-special-copy h1{font-size:29px!important}
+  .menu-category-products{grid-template-columns:minmax(0,1fr)!important}
+  .smartpos-receipt{padding:12px!important}
+  .smartpos-receipt-row,.smartpos-receipt-totals>div{grid-template-columns:minmax(0,1fr) minmax(0,40%)!important}
+}
+@media(hover:none){
+  .signature-menu-card:hover{transform:none}
+  .checkout-primary:hover:not(:disabled){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+  .checkout-shell.receipt-issued .smartpos-receipt-panel{display:block!important}
+  .smartpos-receipt{box-shadow:none!important;border:0!important}
+}
+
+/* Keep the selected payment marker legible across browsers. */
+.checkout-payment input:checked+.checkout-payment-card .checkout-payment-check::after{content:"\2713"!important;font-size:11px!important;color:#fff!important}
+
+@media(max-width:360px){
+  /* On the very narrowest phones, dots and swipe remain; hiding side arrows
+     prevents them from crossing the headline and supporting copy. */
+  .menu-hero-arrow{display:none!important}
+  .menu-special-copy{left:7%!important;right:7%!important;max-width:86%!important}
+  .menu-special-copy p{max-width:100%!important}
+}
+
+/* On the basket page the header brand already sits over the hero image; its
+   secondary slogan collided with the special badge on wide layouts. */
+.cart-premium-brand:after{display:none!important;content:none!important}

@@ -71,3 +71,10 @@ The Release build and Windows x64 publish completed with zero errors on 2 Decemb
 ## Package / hosting notes
 
 The downloadable source package contains the editable VB.NET code, UI assets, documentation and editable report. It is not a self-contained portable installer; build it on Windows with .NET 10 and WebView2 installed. The static preview is a raw.githack commit-pinned CDN URL rather than a first-party GitHub Pages site. Render's static-site creation returned `billing_suspended`, and no Render service was created.
+
+## Coursework report template
+
+- [Editable Word report](docs/SMARTPOS_CAT1_CAT2_Report_EDITABLE.docx)
+- [PDF copy](docs/SMARTPOS_CAT1_CAT2_Report_EDITABLE.pdf)
+
+The title-page programme/group/member details are placeholders. Complete those fields and review the report against your group's actual work before submission.

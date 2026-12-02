@@ -5,7 +5,7 @@ Environment: Windows 10, .NET SDK 10.0.403, VB.NET Windows Forms, Microsoft Edge
 
 ## Build checks
 
-- `node --check ../smartpos-standalone/smartpos.js`: passed.
+- `node --check ui/smartpos.js`: passed.
 - `dotnet build SMARTPOS.sln -c Release`: succeeded with 0 errors.
 - `dotnet publish desktop/desktop.vbproj -c Release -r win-x64 --self-contained false`: succeeded.
 - One MSB3277 WindowsBase reference-version warning is emitted by the WebView2 package. It does not prevent the Release build or publication.
@@ -45,3 +45,8 @@ The menu and cart screens were also opened in the actual Windows Forms/WebView2 
 ## Scope boundary
 
 The Windows application calculates totals, validates the sale and creates the receipt in VB.NET. The menu catalogue and session sales are held in memory. The application does not connect to the production restaurant backend, a database, Render, Paystack, delivery quoting, rider assignment or the manager/rider dashboards. No real payment is charged.
+
+
+## Isolated GitHub branch verification
+
+The isolated branch `coursework/smartpos-standalone-dec-2026` was cloned from GitHub to a clean directory on 2 December 2026. The committed `smartpos-project/SMARTPOS.sln` restored its NuGet packages and built successfully using .NET SDK 10.0.403. The build completed with 1 MSB3277 WindowsBase reference warning and 0 errors. The sibling `smartpos-standalone` content was copied into the expected build-output `ui` folder. The desktop executable was then started from the branch's Release build using `dotnet run --no-build`.
